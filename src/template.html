@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모태 자조합 사후관리 가이드 · Q&A</title>
+<meta name="description" content="한국벤처투자 벤처펀드 사후관리 가이드라인(2025.12) 요약, 보고 기한 계산기, 근거 기반 질의응답 봇">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#f5f7fb; --panel:#fff; --ink:#18202f; --sub:#5b6577; --line:#e3e8f0; --soft:#eef2f8;
+  --pri:#1f4fd1; --pri-ink:#fff; --pri-soft:#e8efff; --acc:#0f9d8a; --warn:#c2410c; --warn-soft:#fff3ea;
+  --ok:#15803d; --ok-soft:#e9f8ee; --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.05);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f141c; --panel:#161d28; --ink:#e7ecf4; --sub:#9aa6b8; --line:#273244; --soft:#1c2533; --pri:#6b93ff; --pri-ink:#0b1020; --pri-soft:#1c2a4a; --acc:#33c2ad; --warn:#fb923c; --warn-soft:#2b1d12; --ok:#4ade80; --ok-soft:#13261a; --shadow:none}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--pri);text-decoration:none} a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:12px;padding:12px 0 4px}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--pri),var(--acc));display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.brand h1{font-size:17px;margin:0;font-weight:750;letter-spacing:-.2px}
+.brand small{color:var(--sub);font-size:12.5px;display:block;font-weight:500}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:6px 0 0;scrollbar-width:none}
+nav.tabs a{padding:9px 14px;border-radius:10px 10px 0 0;color:var(--sub);font-weight:600;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent}
+nav.tabs a.on{color:var(--pri);border-bottom-color:var(--pri);text-decoration:none}
+nav.tabs a:hover{text-decoration:none;color:var(--ink)}
+main{padding:22px 0 60px}
+section.view{display:none} section.view.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:17px;margin:0 0 4px;letter-spacing:-.2px}
+.card h3{font-size:15px;margin:14px 0 6px}
+.card .desc{color:var(--sub);font-size:13.5px;margin:0 0 12px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.hero{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.hero h2{font-size:22px;margin:0 0 6px}
+.hero p{margin:0;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)} .btn.pri:hover{filter:brightness(1.05)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.callout{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);color:var(--ink);padding:12px 14px;border-radius:12px;font-size:14px}
+.callout b{color:var(--warn)}
+.callout.info{background:var(--pri-soft);border-color:color-mix(in srgb,var(--pri) 30%,transparent)} .callout.info b{color:var(--pri)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;color:var(--sub);font-weight:600}
+.chip.on,.chip:hover{border-color:var(--pri);color:var(--pri);background:var(--pri-soft)}
+.dl-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);display:flex;flex-direction:column;gap:4px;min-height:112px}
+.dl-card .t{font-size:12px;font-weight:700;color:var(--acc)}
+.dl-card .l{font-weight:700;font-size:14.5px}
+.dl-card .w{font-size:14px;color:var(--ink)}
+.dl-card .v{font-size:12.5px;color:var(--sub);margin-top:auto;display:flex;justify-content:space-between;gap:6px}
+.tag{display:inline-block;white-space:nowrap;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--sub)}
+.tag.pri{background:var(--pri-soft);color:var(--pri)} .tag.acc{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)} .tag.warn{background:var(--warn-soft);color:var(--warn)}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft);font-weight:700;font-size:12.5px;color:var(--sub);white-space:nowrap}
+table.t td.when{font-weight:700;color:var(--pri);white-space:normal;min-width:130px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tbl-wrap table.t tr:last-child td{border-bottom:none}
+.pref{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:6px;background:var(--pri-soft);color:var(--pri);cursor:pointer;white-space:nowrap;line-height:1.7}
+.pref:hover{text-decoration:none;filter:brightness(.97)}
+/* timeline */
+.tl{display:flex;gap:0;overflow-x:auto;padding:6px 2px 10px}
+.tl .st{flex:1 0 128px;position:relative;padding:28px 10px 0;text-align:center}
+.tl .st:before{content:"";position:absolute;top:11px;left:0;right:0;height:3px;background:var(--line)}
+.tl .st:first-child:before{left:50%} .tl .st:last-child:before{right:50%}
+.tl .st .dot{position:absolute;top:4px;left:50%;transform:translateX(-50%);width:17px;height:17px;border-radius:50%;background:var(--panel);border:3px solid var(--pri)}
+.tl .st.k .dot{background:var(--pri)}
+.tl .st .d{font-size:12px;font-weight:800;color:var(--pri)}
+.tl .st .n{font-size:13px;font-weight:650;line-height:1.4}
+.tl .st .s{font-size:11.5px;color:var(--sub);line-height:1.35;margin-top:2px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .k{font-size:12.5px;color:var(--sub);font-weight:600}
+.kpi .v{font-size:19px;font-weight:800;letter-spacing:-.3px;margin:2px 0}
+.kpi .s{font-size:12.5px;color:var(--sub)}
+details.acc{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--panel)}
+details.acc summary{cursor:pointer;padding:11px 14px;font-weight:700;display:flex;align-items:center;gap:10px;list-style:none}
+details.acc summary .pg{margin-left:auto;min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary:after{content:"＋";color:var(--sub)} details.acc[open] summary:after{content:"－"}
+details.acc .bd{padding:0 16px 12px;font-size:14px}
+details.acc .bd ul{margin:4px 0;padding-left:18px}
+/* bot */
+.bot{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+@media(max-width:980px){.bot{grid-template-columns:1fr}}
+.chat{display:flex;flex-direction:column;height:calc(100vh - 190px);min-height:520px;padding:0;overflow:hidden}
+.msgs{flex:1;overflow-y:auto;padding:18px}
+.msg{margin:0 0 16px;display:flex;gap:10px}
+.msg .av{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:800}
+.msg.u{flex-direction:row-reverse} .msg.u .av{background:var(--soft);color:var(--sub)}
+.msg.b .av{background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff}
+.bubble{max-width:calc(100% - 44px);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.msg.u .bubble{background:var(--pri);color:var(--pri-ink);border-top-right-radius:4px}
+.msg.b .bubble{background:var(--panel);border:1px solid var(--line);border-top-left-radius:4px;width:100%}
+.ans h4{margin:0 0 6px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ans .concl{background:var(--pri-soft);border-left:4px solid var(--pri);padding:10px 12px;border-radius:8px;margin:6px 0 10px}
+.ans .lbl{font-size:12px;font-weight:800;color:var(--sub);letter-spacing:.3px;margin:12px 0 4px;text-transform:uppercase}
+.ans ul{margin:2px 0;padding-left:18px} .ans li{margin:2px 0}
+.ans blockquote{margin:6px 0;padding:8px 12px;border-left:3px solid var(--acc);background:var(--soft);border-radius:6px;font-size:13.5px;color:var(--ink)}
+.ans .foot{font-size:12px;color:var(--sub);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.ans details{margin-top:8px} .ans details summary{cursor:pointer;font-size:13px;color:var(--sub);font-weight:650}
+.ans .chunk{font-size:13px;white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:8px 10px;margin:6px 0;max-height:220px;overflow:auto}
+mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
+@media (prefers-color-scheme:dark){mark{background:#6b5a12}}
+.composer{border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;align-items:flex-end;background:var(--panel)}
+.composer textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;max-height:140px;background:var(--bg)}
+.composer textarea:focus,input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--pri) 40%,transparent);outline-offset:0}
+.mode{display:flex;gap:4px;background:var(--soft);padding:3px;border-radius:10px}
+.mode button{border:0;background:transparent;padding:5px 10px;border-radius:8px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer}
+.mode button.on{background:var(--panel);color:var(--pri);box-shadow:var(--shadow)}
+.side .card{padding:14px 16px}
+.side .q{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;margin-bottom:6px;cursor:pointer;font-size:13.5px}
+.side .q:hover{border-color:var(--pri);color:var(--pri)}
+.typing{display:inline-flex;gap:4px} .typing i{width:6px;height:6px;border-radius:50%;background:var(--sub);animation:bl 1s infinite} .typing i:nth-child(2){animation-delay:.15s} .typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+.md table{border-collapse:collapse;margin:6px 0;font-size:13px} .md th,.md td{border:1px solid var(--line);padding:5px 8px} .md th{background:var(--soft)}
+.md p{margin:6px 0} .md h1,.md h2,.md h3{font-size:15px;margin:12px 0 4px}
+/* forms */
+.form{display:grid;gap:10px}
+.form label{font-size:13px;font-weight:700;color:var(--sub);display:block;margin-bottom:4px}
+.form input,.form select,.form textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row > div{flex:1 1 200px}
+.res .bad{color:var(--warn);font-weight:700}
+.muted{color:var(--sub);font-size:13px}
+.ok{color:var(--ok)}
+/* checklist */
+.cl li{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-bottom:1px solid var(--line)}
+.cl ul{padding:0;margin:0}
+.cl input{margin-top:5px;width:17px;height:17px;accent-color:var(--pri)}
+.cl li.done span.tx{color:var(--sub);text-decoration:line-through}
+.prog{height:7px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 10px} .prog i{display:block;height:100%;background:var(--acc)}
+/* doc */
+.doc{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px}
+@media(max-width:900px){.doc{grid-template-columns:1fr}}
+.toc a{display:block;padding:6px 10px;border-radius:8px;font-size:13.5px;color:var(--ink)}
+.toc a:hover,.toc a.on{background:var(--pri-soft);color:var(--pri);text-decoration:none}
+.toc .pt{font-size:11.5px;font-weight:800;color:var(--sub);margin:10px 10px 2px}
+.page{white-space:pre-wrap;font-size:14px;line-height:1.75}
+table.t td.nw{white-space:nowrap}
+.pgimg{display:block;width:100%;max-width:880px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 14px rgba(16,24,40,.08);cursor:zoom-in}
+.pgwrap{background:var(--soft);border-radius:12px;padding:16px}
+details.txt{margin-top:12px} details.txt summary{cursor:pointer;color:var(--sub);font-size:13px;font-weight:650}
+details.txt .page{background:var(--soft);border-radius:8px;padding:12px;margin-top:6px;max-height:420px;overflow:auto}
+.rtext{max-width:880px;margin:8px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px 28px;max-height:560px;overflow:auto;font-size:14.5px;line-height:1.8;text-align:justify;word-break:keep-all;overflow-wrap:anywhere}
+.rtext p{margin:0 0 8px}
+.rtext p.h{font-weight:750;font-size:15.5px;margin:14px 0 8px}
+.rtext p.b{padding-left:14px;text-indent:-14px}
+.rtext p.s{padding-left:28px;text-indent:-14px;color:var(--sub);font-size:13.5px}
+.pghead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+/* drawer */
+.drawer{position:fixed;inset:0;background:rgba(10,15,25,.45);display:none;z-index:50}
+.drawer.on{display:block}
+.drawer .pane{position:absolute;right:0;top:0;bottom:0;width:min(860px,100%);background:var(--panel);box-shadow:-8px 0 30px rgba(0,0,0,.2);display:flex;flex-direction:column}
+.drawer .ph{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.drawer .pb{padding:16px 20px;overflow:auto;flex:1}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:13.5px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.toast.on{opacity:1}
+footer{color:var(--sub);font-size:12.5px;text-align:center;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">모</div>
+      <div><h1>모태 자조합 사후관리 가이드</h1><small id="verline"></small></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <a href="#home" data-v="home">한눈에 보기</a>
+      <a href="#bot" data-v="bot">질의응답 봇</a>
+      <a href="#calc" data-v="calc">기한 계산기</a>
+      <a href="#cal" data-v="cal">연간 보고 캘린더</a>
+      <a href="#check" data-v="check">업무 체크리스트</a>
+      <a href="#doc" data-v="doc">원문 보기</a>
+      <a href="#settings" data-v="settings">설정</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section class="view" id="v-home"></section>
+
+  <!-- BOT -->
+  <section class="view" id="v-bot">
+    <div class="bot">
+      <div class="card chat">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap">
+          <div><b>가이드라인 질의응답</b> <span class="muted">· 모든 답변에 근거 쪽수(p.) 표시</span></div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="mode" id="mode"><button data-m="local" class="on">가이드 봇</button><button data-m="ai">AI 모드</button></div>
+            <button class="btn sm" id="clearChat" title="대화 지우기">초기화</button>
+          </div>
+        </div>
+        <div class="msgs" id="msgs"></div>
+        <div class="composer">
+          <textarea id="q" rows="1" placeholder="예) 투심위가 1월 12일이면 언제까지 통보해야 해?  /  핵심운용인력 바뀌면 관리보수 얼마나 깎여?"></textarea>
+          <button class="btn pri" id="send">질문</button>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="card">
+          <b style="font-size:14px">자주 묻는 업무 질문</b>
+          <div id="sampleQs" style="margin-top:8px"></div>
+        </div>
+        <div class="card">
+          <b style="font-size:14px">봇 사용 팁</b>
+          <ul class="muted" style="padding-left:18px;margin:6px 0 0">
+            <li><b>가이드 봇</b>: 인터넷·API 키 없이 동작. 주제별 정리 답변 + 원문 인용</li>
+            <li>질문에 날짜를 넣으면 기한을 바로 계산 (예: "자금집행 3월 4일")</li>
+            <li><b>AI 모드</b>: 설정에서 본인 API 키 입력 시, 가이드라인 전문을 근거로 서술형 답변</li>
+            <li>규약에 별도 규정이 있으면 <b>규약이 우선</b>합니다</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CALC -->
+  <section class="view" id="v-calc">
+    <div class="card">
+      <h2>보고 기한 계산기</h2>
+      <p class="desc">기준일을 넣으면 가이드라인상 보고 기한을 계산합니다. 영업일은 주말과 공휴일(설정 탭에서 수정 가능)을 제외해 셉니다. 규약에 다른 기간이 있으면 규약을 따르세요.</p>
+      <div class="form">
+        <div class="row">
+          <div><label>업무 상황</label><select id="cScn"></select></div>
+          <div><label id="cDateLbl">기준일</label><input type="date" id="cDate"></div>
+          <div style="flex:0 0 auto"><button class="btn pri" id="cRun">계산</button></div>
+        </div>
+      </div>
+      <div id="cOut" class="res" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="view" id="v-cal">
+    <div class="card">
+      <h2>연간 정기보고 캘린더</h2>
+      <p class="desc">월보고·출자계획·고용현황·영업보고·Valuation 등 정기 일정을 연도별로 펼쳐 보고, 캘린더 파일(.ics)로 내려받을 수 있습니다.</p>
+      <div class="row">
+        <div style="flex:0 0 140px"><label class="muted"><b>연도</b></label><select id="calYear"></select></div>
+        <div style="flex:0 0 auto"><button class="btn" id="calIcs">.ics 내려받기</button></div>
+      </div>
+      <div id="calOut" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="view" id="v-check"></section>
+
+  <!-- DOC -->
+  <section class="view" id="v-doc">
+    <div class="doc">
+      <div class="card toc" style="padding:10px;max-height:calc(100vh - 150px);overflow:auto;position:sticky;top:120px">
+        <input id="docSearch" placeholder="원문 검색 (예: 구주유통망)" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);margin-bottom:6px">
+        <div id="toc"></div>
+      </div>
+      <div class="card" id="docBody"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="v-settings">
+    <div class="card">
+      <h2>AI 모드 설정 (선택)</h2>
+      <p class="desc">AI 모드는 가이드라인 전문을 근거로 서술형 답변을 만듭니다. API 키는 <b>이 브라우저(localStorage)에만</b> 저장되며 GitHub 저장소나 다른 곳으로 전송·저장되지 않습니다. 질문할 때 선택한 AI 제공사로만 직접 전송됩니다.</p>
+      <div class="form">
+        <div class="row">
+          <div><label>제공사</label><select id="sProv"><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI</option></select></div>
+          <div><label>모델</label><input id="sModel" list="modelList" placeholder="claude-sonnet-4-5"><datalist id="modelList"><option value="claude-sonnet-4-5"><option value="claude-opus-4-5"><option value="claude-haiku-4-5"><option value="gpt-4.1"><option value="gpt-4.1-mini"></datalist></div>
+        </div>
+        <div><label>API 키</label><input id="sKey" type="password" autocomplete="off" placeholder="sk-..."></div>
+        <div class="row"><div style="flex:0 0 auto"><button class="btn pri" id="sSave">저장</button> <button class="btn" id="sDel">키 삭제</button></div><div class="muted" id="sState"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>공휴일 (영업일 계산)</h2>
+      <p class="desc">한 줄에 하나씩 YYYY-MM-DD. 2025~2027년 공휴일·대체공휴일(2026년 노동절·제헌절 포함)이 기본 입력되어 있습니다. 회사 휴무일·임시공휴일은 직접 추가하세요.</p>
+      <textarea id="sHol" rows="8" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-family:var(--mono);font-size:13px"></textarea>
+      <div style="margin-top:8px"><button class="btn pri" id="sHolSave">공휴일 저장</button> <button class="btn" id="sHolReset">기본값 복원</button></div>
+    </div>
+    <div class="card">
+      <h2>이 페이지에 대해</h2>
+      <p class="muted" style="margin:0">출처: 한국벤처투자 「벤처펀드 사후관리 가이드라인」 2025.12 개정(안) 배포용. 본 페이지는 업무 참고용 요약이며 법령·규약·KVIC 안내가 우선합니다. 문의: <span id="contacts"></span></p>
+    </div>
+  </section>
+</main>
+<footer class="wrap">법령 → 규약 → 가이드라인 순으로 우선 적용 · 업무 참고용 요약입니다 · <a href="#" id="pdfLink" target="_blank" rel="noopener">가이드라인 PDF 원본</a></footer>
+
+<div class="drawer" id="drawer"><div class="pane"><div class="ph"><b id="dwTitle"></b><div style="display:flex;gap:6px"><button class="btn sm" id="dwPrev">◀</button><button class="btn sm" id="dwNext">▶</button><a class="btn sm" id="dwPdf" target="_blank" rel="noopener">PDF</a><button class="btn sm" id="dwClose">닫기</button></div></div><div class="pb"><div id="dwSec" class="muted" style="margin-bottom:8px"></div><div id="dwImg"></div><details class="txt"><summary>텍스트로 보기</summary><div id="dwBody"></div></details></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/*__KNOWLEDGE__*/
+</script>
+<script>
+const PAGES = /*__PAGES__*/;
+</script>
+<script>
+(function(){
+'use strict';
+/* ============================== utils ============================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pl = p => `<a class="pref" data-p="${p}" title="원문 ${p}쪽 보기">p.${p}</a>`;
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); };
+const LS = { get(k, d){ try { const v = localStorage.getItem('mfg:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v){ localStorage.setItem('mfg:' + k, JSON.stringify(v)); }, del(k){ localStorage.removeItem('mfg:' + k); } };
+const pageByP = new Map(PAGES.map(x => [x.p, x]));
+const secOf = p => SECTIONS.filter(s => p >= s.from && p <= s.to).map(s => s.title).join(' / ') || '';
+const norm = s => String(s || '').toLowerCase().replace(/[\s\u00a0·・ㆍ‧.,()\[\]{}"'“”‘’<>「」『』\-–—~∼:;!?/\\|*※◦○◌•▣□➊-➑①-⑩?]/g, '');
+const bigrams = s => { const n = norm(s), out = []; for (let i = 0; i < n.length - 1; i++) out.push(n.slice(i, i + 2)); return out; };
+const bset = s => new Set(bigrams(s));
+function dice(a, b){ if (!a.size || !b.size) return 0; let x = 0; for (const t of a) if (b.has(t)) x++; return 2 * x / (a.size + b.size); }
+function cover(q, t){ if (!q.size) return 0; let x = 0; for (const g of q) if (t.has(g)) x++; return x / q.size; }
+function hlRegex(words){ const ws = [...new Set(words.map(w => norm(w)).filter(w => w.length >= 2))].sort((a, b) => b.length - a.length).slice(0, 14); if (!ws.length) return null; return new RegExp('(' + ws.map(w => [...w].map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*')).join('|') + ')', 'gi'); }
+function highlight(text, words){ const r = hlRegex(words); const e = esc(text); return r ? e.replace(r, '<mark>$1</mark>') : e; }
+
+/* ============================== dates ============================== */
+let HOLI = new Set(LS.get('holidays', DEFAULT_HOLIDAYS));
+const WD = ['일','월','화','수','목','금','토'];
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fmt = d => `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} (${WD[d.getDay()]})`;
+const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const isBiz = d => d.getDay() !== 0 && d.getDay() !== 6 && !HOLI.has(ymd(d));
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+function addBiz(d, n){ let x = new Date(d), c = 0; const s = n < 0 ? -1 : 1; while (c < Math.abs(n)) { x = addDays(x, s); if (isBiz(x)) c++; } return x; }
+function addMonths(d, n){ const y = d.getFullYear(), m = d.getMonth() + n, day = d.getDate(); const last = new Date(y, m + 1, 0).getDate(); return new Date(y, m, Math.min(day, last)); }
+const endOfMonth = (y, m) => new Date(y, m + 1, 0);
+const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+function holName(d){ return HOLI.has(ymd(d)) ? '공휴일' : (d.getDay() === 0 || d.getDay() === 6 ? '주말' : ''); }
+
+/* ===================== deadline scenarios ======================= */
+const SCN = {
+  tusim: { name: '투심위 개최 예정일', lbl: '투심위 개최일', rows: d => [
+    ['투심위 개최 계획 통보 (VICS 1407/1401)', addBiz(d, -5), '개최일 5영업일 전', 4, 'biz', '이 날까지 심사보고서·준법사항 체크리스트(날인) 등록'],
+    ['(소셜·사회서비스) 민간 자문단 심의회 통보', null, '심의회 개최일 5영업일 전 (심의회 날짜 기준으로 별도 계산)', 25, 'note'],
+    ['투심위 결과보고 (의사록 날인본)', addBiz(d, 2), '종료 후 2영업일 이내 · 투자금 집행 전', 4, 'biz', '부결·취소도 보고'] ] },
+  funding: { name: '투자금 자금집행일', lbl: '자금집행일', rows: d => [
+    ['투자집행 사전보고 (전화·이메일)', addBiz(d, -1), '자금집행일 1영업일 전', 4, 'biz'],
+    ['기여율 등 투자약정사항 VICS 입력', new Date(d.getFullYear(), d.getMonth() + 1, 7), '자금집행일 ~ 다음달 7일', 4, 'cal', '입력 후 변경불가'],
+    ['월별 전자보고 반영 (VICS 1329)', new Date(d.getFullYear(), d.getMonth() + 1, 7), '해당 월 말일 + 7일', 6, 'cal'],
+    ['실물인도 · 국내투자 (수탁은행)', addBiz(d, 15), '투자일로부터 15영업일', 5, 'biz'],
+    ['실물인도 · 해외투자 (수탁은행)', addMonths(d, 1), '투자일로부터 1개월', 5, 'cal', '현지 법무법인 등의 투자사실 확인서'],
+    ['다음 고용현황 보고 (VICS 1316)', (() => { const h = d.getMonth() < 6 ? new Date(d.getFullYear(), 5, 30) : new Date(d.getFullYear(), 11, 31); return addDays(h, 7); })(), '반기 말일 + 7일', 6, 'cal'],
+    ['투자금 사용처 실사 (1차)', addDays(addMonths(d, 12), -1), '투자 집행 후 1년 이내', 31, 'cal', '1년 시점 소진율 70% 미만이면 수시보고 후 재실사'],
+    ['투자금 재실사 (70% 미만 소진 시)', addDays(addMonths(d, 24), -1), '투자 집행 후 2년 이내', 31, 'cal'] ] },
+  contract: { name: '투자계약 체결일', lbl: '계약 체결일', rows: d => [
+    ['투자계약서 제출 (VICS 1408, 원본 스캔 + 주요 투자조건)', addDays(d, 30), '체결일로부터 30일 이내 (규약 기간 우선)', 4, 'cal'] ] },
+  gm: { name: '조합원총회 · 투자보고회 개최일', lbl: '총회 개최일', rows: d => [
+    ['총회 개최 통보 (VICS 1402)', addBiz(d, -10), '규약상 통보기간 (통상 10영업일 전)', 5, 'biz', '공문, 의안, 의결서, 참석장, (필요시) 기간단축동의서'],
+    ['총회 결과보고 (서명날인 의사록 원본)', addBiz(d, 2), '총회 종료 후 2영업일 이내', 5, 'biz'],
+    ['투자보고회 개최 통보', addBiz(d, -10), '규약상 통보기간 (기준 없으면 총회에 준함)', 5, 'biz'] ] },
+  capital: { name: '출자 사유발생일 (납입·입금)', lbl: '사유발생일', rows: d => [
+    ['출자 등록 (입출금일·등록일)', addBiz(d, 2), '사유발생일 + 2영업일', 5, 'biz', '실제 입금일과 등록일 차이 유의'],
+    ['해당 월 출자계획 등록 기한 (VICS 1410)', (() => { const x = new Date(d.getFullYear(), d.getMonth() - 1, 10); return x; })(), '전월 10일까지 (다음 달 납입 요청계획)', 5, 'cal', '이 납입을 위한 출자계획은 전월 10일까지 등록되어 있어야 함'] ] },
+  adhoc: { name: '수시보고 사유 발생일', lbl: '사유 발생일', rows: d => [
+    ['수시보고 (VICS 1403)', addBiz(d, 3), '사유발생일로부터 3영업일 이내', 6, 'biz', '절차 진행 중이어도 사전 보고'] ] },
+  invperiod: { name: '투자기간 종료일', lbl: '투자기간 종료일', rows: d => [
+    ['투자의무비율 달성 계획 보고', addMonths(d, -6), '투자기간 종료 6개월 전 (미달 조합)', 5, 'cal'],
+    ['투자기간 종료 후 의무투자 집행 여부 보고', addMonths(d, 1), '투자기간 종료 후 1개월 이내 (미달 조합)', 5, 'cal'] ] },
+  formation: { name: '조합 결성일 (성립일)', lbl: '조합 성립일', rows: d => [
+    ['운용인력 변경 시 고율 삭감 구간 종료', addDays(addMonths(d, 12), -1), '결성 후 1년 이내 변경: 대표 20% / 핵심 10% 삭감', 14, 'cal'],
+    ['KVIC 중간점검 (문화계정·개투조합)', addMonths(d, 12), '결성 후 1년 경과 시', 8, 'cal'],
+    ['KVIC 중간점검 (일반)', addMonths(d, 24), '결성 후 2년 경과 시', 8, 'cal'] ] },
+  dissolution: { name: '존속기간 만료일 (해산 D-Day)', lbl: '존속기간 만료일', rows: d => [
+    ['구주유통망 자율 등록 시작', addMonths(d, -12), '만기 12개월 전 ~ 6개월 전', 41, 'cal'],
+    ['구주유통망 의무 등록 시작', addDays(d, -180), 'D-180 (만기 6개월 전) ~ D+90', 37, 'cal', '규약에 구주유통망 이용이 명시된 조합'],
+    ['해산계획 수립·조합원 협의 완료', addDays(d, -30), '~ D-30', 37, 'cal'],
+    ['KVIC 해산실사 기간 시작', addDays(d, -30), 'D-30 ~ D-Day (특별조합원인 경우)', 37, 'cal'],
+    ['해산일 (존속기간 만료)', d, 'D-Day · 이후 해산총회 전 자산처분 불가', 62, 'cal'],
+    ['해산 회계감사 완료', addDays(d, 30), '해산일로부터 30일 이내 → 즉시 해산총회', 38, 'cal'],
+    ['구주유통망 의무 등록 종료', addDays(d, 90), 'D+90 (만기 후 3개월 이상 등록)', 37, 'cal'],
+    ['청산기한 (원칙)', addDays(d, 90), '청산기한 90일 원칙 · 연장은 총회 특별결의', 37, 'cal', '청산총회를 이 날 연다고 가정하면 평가법인 선정 임시총회는 60일 전까지'],
+    ['(GP 잔여자산 인수 시) 평가법인 선정 임시총회', addDays(d, 30), '청산총회 60일 전까지 (청산총회 = D+90 가정)', 38, 'cal'] ] }
+};
+
+function renderRows(rows, d){
+  const tr = rows.map(([item, date, basis, p, kind, note]) => {
+    if (!date) return `<tr><td>${esc(item)}</td><td class="muted">-</td><td>${esc(basis)}</td><td>${pl(p)}</td></tr>`;
+    const nb = !isBiz(date) && kind === 'cal' ? ` <span class="bad">· ${holName(date)}</span>` : '';
+    const past = date < today() ? ' <span class="tag">지남</span>' : '';
+    return `<tr><td><b>${esc(item)}</b>${note ? `<div class="muted">${esc(note)}</div>` : ''}</td><td class="when">${fmt(date)}${nb}${past}</td><td>${esc(basis)}${kind === 'biz' ? ' <span class="tag acc">영업일</span>' : ''}</td><td>${pl(p)}</td></tr>`;
+  }).join('');
+  return `<div class="tbl-wrap"><table class="t"><thead><tr><th>할 일</th><th>기한</th><th>기준</th><th>근거</th></tr></thead><tbody>${tr}</tbody></table></div>`;
+}
+
+/* ===================== bot: knowledge index ===================== */
+const ALL_INT = INTENTS.map(x => ({ ...x, type: 'intent' })).concat(FAQ.map(f => ({ id: 'faq-' + f.n, type: 'faq', cat: 'FAQ ' + f.n, q: f.q, a: f.a, p: f.p, sec: f.sec, alt: [], keys: (typeof FAQ_KEYS !== 'undefined' && FAQ_KEYS[f.n]) || [] })));
+const INT_BY_ID = new Map(ALL_INT.map(x => [x.id, x]));
+ALL_INT.forEach(x => { x._b = [x.q, ...(x.alt || [])].map(bset); x._k = (x.keys || []).map(norm).filter(Boolean); x._all = bset([x.q, ...(x.alt || []), x.sum || '', x.a || ''].join(' ')); });
+
+// chunks for BM25
+const CHUNKS = [];
+PAGES.forEach(pg => {
+  const lines = pg.text.split('\n'); let buf = [];
+  const flush = () => { if (buf.join('').trim().length > 30) CHUNKS.push({ p: pg.p, text: buf.join('\n') }); buf = []; };
+  lines.forEach(l => { buf.push(l); if (buf.join('\n').length > 520) flush(); }); flush();
+});
+CHUNKS.forEach(c => { const tf = new Map(); bigrams(c.text).forEach(g => tf.set(g, (tf.get(g) || 0) + 1)); c.tf = tf; c.len = [...tf.values()].reduce((a, b) => a + b, 0); });
+const DF = new Map(); CHUNKS.forEach(c => c.tf.forEach((_, g) => DF.set(g, (DF.get(g) || 0) + 1)));
+const AVGL = CHUNKS.reduce((a, c) => a + c.len, 0) / CHUNKS.length;
+function bm25(qs){ const N = CHUNKS.length, k1 = 1.2, b = 0.75; return CHUNKS.map(c => { let s = 0; qs.forEach(g => { const f = c.tf.get(g); if (!f) return; const df = DF.get(g) || 1; const idf = Math.log(1 + (N - df + .5) / (df + .5)); s += idf * f * (k1 + 1) / (f + k1 * (1 - b + b * c.len / AVGL)); }); return { c, s }; }).sort((a, b) => b.s - a.s); }
+
+function expand(q){ const n = norm(q); let add = []; SYNONYMS.forEach(([ks, ex]) => { if (ks.some(k => n.includes(norm(k)))) add.push(ex); }); return q + ' ' + add.join(' '); }
+const STOP = new Set(['하나요','인가요','어떻게','언제','까지','해야','되나요','있나요','무엇','뭐야','알려줘','궁금','합니다','에서','으로','하는','관련','경우']);
+function qWords(q){ return q.split(/[\s,.?!·/()]+/).map(w => w.replace(/(은|는|이|가|을|를|의|에|도|만|로|으로|에서|까지|부터|하면|이면|인데|해야|하나요|인가요|되나요|있나요|해|요)$/,'')).filter(w => w.length >= 2 && !STOP.has(w)); }
+
+function scoreIntents(q){
+  const ex = expand(q), nq = norm(ex), qb = bset(q), qbx = bset(ex);
+  return ALL_INT.map(x => {
+    let k = 0; x._k.forEach(kw => { if (kw.length >= 2 && nq.includes(kw)) k += 1 + Math.min(kw.length, 6) * .35; });
+    const b = Math.max(...x._b.map(t => dice(qb, t)));
+    const cv = cover(qbx, x._all);
+    let s = k + b * 6 + cv * 2.5;
+    if (x.type === 'faq') s = b * 7.5 + cv * 2.5 + k * 1.6;
+    return { x, s };
+  }).sort((a, b) => b.s - a.s);
+}
+
+/* ---------- date parsing from question ---------- */
+function parseDateIn(q){
+  const t = today(); let m;
+  if ((m = q.match(/(20\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/))) return new Date(+m[1], +m[2] - 1, +m[3]);
+  if ((m = q.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/)) || (m = q.match(/(?:^|\s)(\d{1,2})\/(\d{1,2})(?:\s|$|에|까지|이면)/))) {
+    let d = new Date(t.getFullYear(), +m[1] - 1, +m[2]);
+    if (d < addMonths(t, -3)) d = new Date(t.getFullYear() + 1, +m[1] - 1, +m[2]);
+    return d;
+  }
+  return null;
+}
+const SCN_HINT = [ [/투심|심의위원회/, 'tusim'], [/집행|송금|납입일|투자일/, 'funding'], [/계약\s*체결|계약일|계약서/, 'contract'], [/총회|보고회/, 'gm'], [/출자|캐피탈|캐피털/, 'capital'], [/수시|사유|발생/, 'adhoc'], [/투자기간/, 'invperiod'], [/결성|성립/, 'formation'], [/만기|해산|청산|존속/, 'dissolution'] ];
+
+/* ---------- answer rendering ---------- */
+function renderIntent(x, q, extras){
+  const words = qWords(q).concat(x.keys || []);
+  let h = `<div class="ans"><h4><span class="tag pri">${esc(x.cat)}</span>${esc(x.q)}</h4>`;
+  if (x.type === 'faq') {
+    h += `<div class="concl">${esc(x.a)}</div><div class="lbl">근거</div><blockquote>가이드라인 FAQ ${x.id.slice(4)}번 (${esc(x.sec)}) ${pl(x.p)}<br><span class="muted">Q. ${esc(x.q)}</span></blockquote>`;
+  } else {
+    h += `<div class="concl">${x.sum}</div>`;
+    if (extras.calc) h += extras.calc;
+    if (x.dl && x.dl.length) h += `<div class="lbl">기한 · 보고 방법</div><div class="tbl-wrap"><table class="t"><thead><tr><th>항목</th><th>기한</th><th>방법/VICS</th><th>첨부</th></tr></thead><tbody>${x.dl.map(r => `<tr><td>${esc(r[0])}</td><td class="when">${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>`;
+    if (x.body && x.body.length) h += `<div class="lbl">업무 포인트</div><ul>${x.body.map(b => `<li>${b.replace(/\(p\.(\d+)(~\d+)?\)/g, (m0, a) => pl(+a))}</li>`).join('')}</ul>`;
+    if (x.showVics) h += `<div class="lbl">VICS 메뉴</div><div class="tbl-wrap"><table class="t"><tbody>${VICS_MENUS.map(v => `<tr><td><b>${v[0]}</b></td><td>${esc(v[1])}</td><td>${pl(v[2])}</td></tr>`).join('')}</tbody></table></div>`;
+    if (x.refs && x.refs.length) h += `<div class="lbl">근거 (원문 인용)</div>${x.refs.map(r => `<blockquote>${highlight(r.t, words)} ${pl(r.p)}</blockquote>`).join('')}`;
+    if (x.calc && !extras.calc) h += `<div style="margin-top:8px"><button class="btn sm" data-go-calc="${x.calc}">기한 계산기에서 날짜로 계산하기 →</button></div>`;
+  }
+  const rel = [...new Set([...(x.rel || []), ...(extras.also || [])])].filter(id => id !== x.id && INT_BY_ID.has(id)).slice(0, 5);
+  if (rel.length) h += `<div class="lbl">관련 질문</div><div class="chips">${rel.map(id => `<span class="chip" data-ask="${esc(INT_BY_ID.get(id).q)}">${esc(INT_BY_ID.get(id).q)}</span>`).join('')}</div>`;
+  if (extras.chunks && extras.chunks.length) h += `<details><summary>원문에서 함께 찾은 조항 ${extras.chunks.length}건</summary>${extras.chunks.map(c => `<div class="chunk">${pl(c.p)} <span class="muted">${esc(secOf(c.p))}</span>\n${highlight(c.text, words)}</div>`).join('')}</details>`;
+  h += `<div class="foot">법령 → 규약 → 가이드라인 순으로 우선합니다. 조합 규약에 다른 정함이 있으면 규약을 따르고, 애매하면 KVIC 사후관리 담당자와 사전 협의하세요.</div></div>`;
+  return h;
+}
+function renderFallback(q, hits){
+  const words = qWords(q);
+  if (!hits.length) return `<div class="ans"><div class="concl">가이드라인에서 관련 내용을 찾지 못했습니다. 표현을 바꿔 보시거나(예: "수시보고", "관리보수 삭감"), 규약 또는 KVIC 사후관리 담당자에게 확인하세요.</div></div>`;
+  return `<div class="ans"><h4><span class="tag">원문 검색</span>정리된 주제와 정확히 맞는 답이 없어, 관련 원문 조항을 찾았습니다</h4>${hits.map(c => `<div class="chunk">${pl(c.p)} <span class="muted">${esc(secOf(c.p))}</span>\n${highlight(c.text, words)}</div>`).join('')}<div class="foot">원문 조항을 직접 확인하세요. 서술형 답변이 필요하면 상단의 <b>AI 모드</b>를 사용할 수 있습니다(설정에서 API 키 입력).</div></div>`;
+}
+function answerLocal(q){
+  const ranked = scoreIntents(q), top = ranked[0];
+  const qs = [...new Set(bigrams(expand(q)))];
+  const hits = bm25(qs).filter(r => r.s >= 8).slice(0, 3).map(r => r.c);
+  if (!top || top.s < 2.2) return renderFallback(q, hits);
+  const x = top.x;
+  // date-aware calc
+  let calc = '';
+  const d = parseDateIn(q);
+  if (d) {
+    let key = x.calc; for (const [re, k] of SCN_HINT) { if (re.test(q)) { key = key || k; break; } }
+    if (!key) for (const [re, k] of SCN_HINT) if (re.test(q)) { key = k; break; }
+    if (key && SCN[key]) calc = `<div class="lbl">${esc(SCN[key].lbl)} ${fmt(d)} 기준 계산</div>` + renderRows(SCN[key].rows(d), d);
+  }
+  const also = ranked.slice(1, 4).filter(r => r.s >= Math.max(2.2, top.s * .55)).map(r => r.x.id);
+  const used = new Set((x.refs || []).map(r => r.p).concat(x.p ? [x.p] : []));
+  return renderIntent(x, q, { calc, also, chunks: hits.filter(c => !used.has(c.p)).slice(0, 2) });
+}
+
+/* ------------------------------ AI mode ------------------------------ */
+function docContext(){ return PAGES.map(p => `[p.${p.p}] (${secOf(p.p)})\n${p.text}`).join('\n\n'); }
+const SYS = `당신은 한국벤처투자(KVIC) 모태펀드 자조합(자펀드)을 운용하는 업무집행조합원(GP) 실무자를 돕는 "사후관리 가이드라인 업무 도우미"입니다.
+규칙:
+1) 아래 제공되는 「한국벤처투자 벤처펀드 사후관리 가이드라인(2025.12)」 원문만 근거로 답합니다. 원문에 없는 내용은 추측하지 말고 "가이드라인에 명시되어 있지 않음"이라고 밝힌 뒤 규약 확인 또는 KVIC 사후관리 담당자 협의를 권합니다.
+2) 모든 핵심 주장 뒤에 근거 쪽수를 (p.N) 형식으로 붙입니다. N은 원문 블록의 [p.N] 번호입니다.
+3) 답변 구조: **결론** (1~2문장) → **해야 할 일과 기한** (기한, VICS 메뉴 번호, 첨부서류를 표나 목록으로) → **근거** (원문 핵심 문장을 짧게 인용 + 쪽수) → **유의사항** (규약 우선, 예외).
+4) 기한은 "영업일"과 "일(달력일)"을 정확히 구분합니다. 사용자가 날짜를 주면 구체적 날짜를 계산하되, 공휴일 반영 여부는 사용자가 확인하도록 안내합니다.
+5) 법령 → 규약 → 가이드라인 순으로 우선함을 필요할 때 상기시킵니다.
+6) 한국어로, 간결하고 실무적으로 답합니다.`;
+async function answerAI(q, hist){
+  const prov = LS.get('prov', 'anthropic'), key = LS.get('key', ''), model = LS.get('model', '') || (prov === 'anthropic' ? 'claude-sonnet-4-5' : 'gpt-4.1');
+  if (!key) return `<div class="ans"><div class="concl">AI 모드를 쓰려면 <a href="#settings">설정</a>에서 API 키를 입력하세요. 키는 이 브라우저에만 저장됩니다. 지금은 가이드 봇 답변을 보여드립니다.</div></div>` + answerLocal(q);
+  const doc = docContext(); const today_ = ymd(today());
+  const msgs = hist.slice(-6).concat([{ role: 'user', content: q }]);
+  let text = '';
+  if (prov === 'anthropic') {
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model, max_tokens: 2000, system: [{ type: 'text', text: SYS + `\n오늘 날짜: ${today_}` }, { type: 'text', text: '<guideline>\n' + doc + '\n</guideline>', cache_control: { type: 'ephemeral' } }], messages: msgs }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || r.status); text = (j.content || []).map(c => c.text || '').join('');
+  } else {
+    const r = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify({ model, messages: [{ role: 'system', content: SYS + `\n오늘 날짜: ${today_}\n<guideline>\n${doc}\n</guideline>` }].concat(msgs) }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || r.status); text = j.choices?.[0]?.message?.content || '';
+  }
+  hist.push({ role: 'user', content: q }, { role: 'assistant', content: text });
+  return `<div class="ans md"><h4><span class="tag acc">AI 답변</span><span class="muted" style="font-size:12px">${esc(model)} · 가이드라인 원문 근거</span></h4>${md(text)}<div class="foot">AI 답변은 원문 근거 쪽수(p.)를 눌러 반드시 확인하세요. 법령 → 규약 → 가이드라인 순으로 우선합니다.</div></div>`;
+}
+function md(s){
+  let h = esc(s);
+  h = h.replace(/^(\|.+\|)\n\|[\s:\-|]+\|\n((?:\|.*\|\n?)*)/gm, (m0, head, body) => { const row = (l, t) => '<tr>' + l.trim().replace(/^\||\|$/g, '').split('|').map(c => `<${t}>${c.trim()}</${t}>`).join('') + '</tr>'; return '<table>' + row(head, 'th') + body.trim().split('\n').filter(Boolean).map(l => row(l, 'td')).join('') + '</table>\n'; });
+  h = h.replace(/^### (.*)$/gm, '<h3>$1</h3>').replace(/^## (.*)$/gm, '<h2>$1</h2>').replace(/^# (.*)$/gm, '<h1>$1</h1>');
+  h = h.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  h = h.replace(/^&gt; (.*)$/gm, '<blockquote>$1</blockquote>');
+  h = h.replace(/(?:^|\n)((?:\s*[-*] .*(?:\n|$))+)/g, (m0, blk) => '\n<ul>' + blk.trim().split('\n').map(l => '<li>' + l.replace(/^\s*[-*] /, '') + '</li>').join('') + '</ul>\n');
+  h = h.replace(/(?:^|\n)((?:\s*\d+\. .*(?:\n|$))+)/g, (m0, blk) => '\n<ol>' + blk.trim().split('\n').map(l => '<li>' + l.replace(/^\s*\d+\. /, '') + '</li>').join('') + '</ol>\n');
+  h = h.split(/\n{2,}/).map(b => /^\s*<(ul|ol|table|h\d|blockquote)/.test(b) ? b : '<p>' + b.replace(/\n/g, '<br>') + '</p>').join('');
+  h = h.replace(/p\.\s?(\d{1,2})(?:\s?[~\-]\s?(\d{1,2}))?/g, (m0, a, b) => pl(+a) + (b ? '~' + pl(+b) : ''));
+  return h;
+}
+
+/* ============================== chat UI ============================== */
+let MODE = 'local'; const HIST = [];
+function addMsg(role, html){ const m = document.createElement('div'); m.className = 'msg ' + role; m.innerHTML = `<div class="av">${role === 'u' ? '나' : 'G'}</div><div class="bubble">${html}</div>`; $('#msgs').appendChild(m); m.scrollIntoView({ behavior: 'smooth', block: 'start' }); return m; }
+async function ask(q){
+  q = q.trim(); if (!q) return; addMsg('u', esc(q)); $('#q').value = '';
+  if (MODE === 'local') { addMsg('b', answerLocal(q)); return; }
+  const m = addMsg('b', '<span class="typing"><i></i><i></i><i></i></span> <span class="muted">가이드라인 전문을 검토 중…</span>');
+  try { $('.bubble', m).innerHTML = await answerAI(q, HIST); } catch (e) { $('.bubble', m).innerHTML = `<div class="ans"><div class="concl">AI 호출 실패: ${esc(e.message)}. 키·모델명을 확인하세요. 아래는 가이드 봇 답변입니다.</div></div>` + answerLocal(q); }
+}
+function welcome(){
+  addMsg('b', `<div class="ans"><h4>안녕하세요. 사후관리 가이드라인 업무 도우미입니다.</h4>투심위·투자집행·월/반기 보고·수시보고·운용인력 변경·해산청산까지, 질문하시면 <b>결론 → 기한/VICS → 원문 근거(쪽수)</b> 순으로 답해 드립니다. 날짜를 함께 적으면 기한도 계산합니다.<div class="chips" style="margin-top:10px">${['투심위가 1월 12일이면 통보 기한은?', '수시보고 대상이 뭐야?', '대표펀드매니저 퇴사하면 관리보수 삭감은?', '투자금 실사는 언제까지?', '만기 앞두고 해산 일정 알려줘'].map(s => `<span class="chip" data-ask="${esc(s)}">${esc(s)}</span>`).join('')}</div></div>`);
+}
+
+/* ============================== HOME ============================== */
+const SEC_SUM = {
+  'II-1': ['투자 진행단계별(투심위·집행·계약·실물·출자·총회), 정기(월/반기), 수시보고 항목과 기한', ['tusim_notice', 'funding', 'monthly', 'adhoc']],
+  'II-2': ['매월 수탁은행 조합재산현황과 GP 장부 대사 → 매월 7일까지 일치 자료 전송', ['monthly']],
+  'II-3': ['KVIC 특별조합원: 결성 2년(문화·개투 1년) 중간점검, 해산 1개월 전 해산실사', ['inspection']],
+  'III-1': ['사전실사(DD) 비용: 상정+편입 100% / 상정·미편입 50% / 미상정 불인정, 총액 약정액 1% 한도', ['dd_cost']],
+  'III-2': ['GP 수수료 관리보수 조정, 산정오류 환입(이자 포함), 손상 후 회수 시 소급 지급', ['fee_offset', 'fee_refund', 'fee_retro']],
+  'III-3': ['핵심운용인력 변경은 총회 결의, 결성 1년 내 대표 20%·핵심 10% 삭감, 이후 누적 1회 초과 시 삭감', ['personnel', 'fee_cut']],
+  'III-4': ['고용창출·신주보통주·초기창업·지방·장애인기업 투자 실적에 따른 추가성과보수', ['incentive']],
+  'IV-1': ['투자금지업종, 창업/벤처/혁신형 여부, 체납·법령위반 확인, 특수관계자 거래 제한', ['pre_check', 'related_party']],
+  'IV-2': ['투심위 구성·통보·결과보고, 조건변경 시 재투심, 복수계정·후행투자 이해상충, 의무투자 증빙', ['tusim_notice', 'tusim_result', 'tusim_change', 'follow_on']],
+  'IV-3': ['소셜임팩트·사회서비스 주목적 판단용 민간 자문단 심의회 운영 기준', ['social']],
+  'IV-4': ['투심 조건과 동일한 계약, 사용용도·대상거래·제재 명시, 이면계약·연대책임 금지, 30일 내 제출', ['contract_terms', 'contract_submit']],
+  'IV-5': ['특수관계인 자금거래 확인, 부실기업 즉시 수시보고, 복수계정 동일 조건 매각, 고용현황·SIMS', ['post_mgmt', 'sims', 'employment']],
+  'IV-6': ['집행 후 1년 내 회계법인 투자금 실사, 70% 미만 소진 시 수시보고·2년 내 재실사', ['fund_audit']],
+  'IV-7': ['VICS 1404 반기 Valuation, 3월말·8월말 보고, 평가 Hierarchy, 전액감액 1,000원', ['valuation']],
+  'V-1': ['회계감사인 요건(CPA 20인·매출 30억), 체크리스트, 최대 감사보수', ['auditor']],
+  'V-2': ['D-Day 기준 해산·청산 일정, 잔여자산 GP 인수 3요건, 추가배분, 구주유통망', ['dissolution', 'residual', 'secondary']],
+  'V-3': ['권리·의무 부여 지분 양수도 승계, 모태지분 콜옵션 배분·한도·가격', ['call_option']],
+  'C-II': ['문화산업 범위, 주요출자자·상출집단 프로젝트 거래 제한', ['culture_related']],
+  'C-III': ['프로젝트 투자 정의, 제작사 기준 의무비율, 개봉 60일, 표준계약서, 투자 제한', ['culture_ratio']],
+  'C-IV': ['프로젝트 심사자료, VICS 입력, 별도계좌, 감사보고서', ['culture_post']],
+  'ESG': ['ESG 펀드 의무(거버넌스·네거티브 스크리닝·ESG 실사)와 권고 프로세스', ['esg']]
+};
+function renderHome(){
+  const tags = ['전체', ...new Set(KEY_DEADLINES.map(k => k.tag))];
+  const stage = (t) => REPORT_BY_STAGE.filter(r => t === '전체' || r[0] === t);
+  const kpis = [
+    ['수시보고', '3영업일', '사유발생일부터 · 진행 중이어도 사전보고', 6],
+    ['DD 비용 한도', '약정액 1%', '상정+편입 100% · 미편입 50% · 미상정 X', 9],
+    ['인력변경 삭감 (결성 1년 내)', '20% / 10%', '대표펀드매니저 / 기타 핵심운용인력', 14],
+    ['투자금 실사', '1년 · 70%', '70% 미만 소진 시 수시보고 + 2년 내 재실사', 31],
+    ['최대 회계감사보수', '250만원', '납입액 100억 이하 · 초과 50억당 70만원', 35],
+    ['GP 잔여자산 추가배분', 'min(30%, 3억)', '인수 후 차익이 인수가 30%와 3억 중 작은 금액 초과', 41],
+    ['최소 운용인력', '2 · 3 · 4인', '300억 이하 · 800억 이하 · 800억 초과', 13],
+    ['청산기한', '90일 원칙', '연장은 조합원총회 특별결의', 37]
+  ];
+  $('#v-home').innerHTML = `
+  <div class="card"><div class="hero"><div><h2>모태 자조합 사후관리, 기한과 보고의무 중심으로 한눈에</h2><p>${esc(KB_META.title)} (${esc(KB_META.version)}) 기준 · 모든 항목에 원문 쪽수(p.) 링크</p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn pri" href="#bot">봇에게 질문하기</a><a class="btn" href="#calc">기한 계산</a><a class="btn" href="#cal">연간 캘린더</a></div></div>
+  <div class="callout" style="margin-top:14px"><div>⚖️</div><div><b>적용 우선순위: 법령 → 규약 → 가이드라인</b> ${pl(3)}. 가이드라인은 구속력 있는 법규는 아니지만 업무 처리 시 참조가 권고됩니다. 보고는 원칙적으로 <b>VICS 전자보고</b>, 특이사항은 <b>3영업일 이내 수시보고</b> ${pl(6)}.</div></div></div>
+
+  <div class="card"><h2>꼭 지켜야 할 기한</h2><p class="desc">카드의 쪽수를 누르면 원문이 열립니다.</p>
+  <div class="chips" id="dlTags" style="margin-bottom:12px">${tags.map((t, i) => `<span class="chip ${i ? '' : 'on'}" data-t="${t}">${t}</span>`).join('')}</div>
+  <div class="grid g4" id="dlGrid"></div></div>
+
+  <div class="card"><h2>투자 1건의 보고 흐름</h2><p class="desc">투심위부터 투자금 실사까지 GP가 챙겨야 할 순서</p>
+  <div class="tl">${[
+    ['D-5영업일', '투심위 개최 통보', 'VICS 1407/1401 · 체크리스트 날인·기여율', 1],
+    ['D', '투심위', '심사보고서 + 주요 투자조건 요약서', 0],
+    ['+2영업일', '결과보고', '의사록 날인본 · 부결·취소 포함', 1],
+    ['집행 -1영업일', '투자집행 사전보고', '전화·이메일 · 분할 시 누적내역', 1],
+    ['집행일', '자금집행', 'SIMS 동의서 징구', 0],
+    ['+15영업일', '실물인도', '수탁은행 · 해외 1개월', 1],
+    ['계약 +30일', '계약서 제출', 'VICS 1408 · 원본 스캔', 1],
+    ['다음달 7일', '기여율·월보고', 'VICS 1329 · 재산현황 대사', 1],
+    ['+1년', '투자금 실사', '70% 미만 → 2년 내 재실사', 1]
+  ].map(s => `<div class="st ${s[3] ? 'k' : ''}"><div class="dot"></div><div class="d">${s[0]}</div><div class="n">${s[1]}</div><div class="s">${s[2]}</div></div>`).join('')}</div></div>
+
+  <div class="card"><h2>펀드 라이프사이클</h2><p class="desc">결성부터 청산까지 주요 마일스톤</p>
+  <div class="tl">${[
+    ['결성', '조합 성립', '최소 운용인력 요건 유지', 0],
+    ['+1년', '고율 삭감 구간 종료', '문화·개투 중간점검', 1],
+    ['+2년', 'KVIC 중간점검', '특별조합원 참여 시', 1],
+    ['투자기간 -6개월', '의무비율 달성계획', '미달 조합', 1],
+    ['투자기간 +1개월', '의무투자 집행여부', '미달 조합', 1],
+    ['만기 -12개월', '구주유통망 자율등록', 'VICS 1325', 0],
+    ['D-180', '구주유통망 의무등록', '~D+90', 1],
+    ['D-30', '해산실사', '해산계획 협의 완료', 1],
+    ['D+30', '해산 회계감사·해산총회', '만기~해산총회 자산처분 금지', 1],
+    ['D+90', '청산기한 원칙', '청산총회 · 고유번호증 말소', 1]
+  ].map(s => `<div class="st ${s[3] ? 'k' : ''}"><div class="dot"></div><div class="d">${s[0]}</div><div class="n">${s[1]}</div><div class="s">${s[2]}</div></div>`).join('')}</div></div>
+
+  <div class="card"><h2>보고 의무 매트릭스</h2><p class="desc">p.4~7 보고표 정리</p>
+  <div class="chips" id="rpTabs" style="margin-bottom:10px">${['투자 진행별', '정기보고', '수시보고 항목', 'VICS 메뉴'].map((t, i) => `<span class="chip ${i ? '' : 'on'}" data-r="${i}">${t}</span>`).join('')}</div>
+  <div id="rpBody"></div></div>
+
+  <div class="card"><h2>숫자로 보는 핵심 기준</h2><div class="grid g4" style="margin-top:8px">${kpis.map(k => `<div class="kpi"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]} ${pl(k[3])}</div></div>`).join('')}</div></div>
+
+  <div class="card"><h2>챕터별 요약</h2><p class="desc">각 장의 핵심과 바로 물어볼 수 있는 질문</p>
+  ${SECTIONS.filter(s => SEC_SUM[s.id]).map(s => `<details class="acc"><summary><span>${esc(s.title)} <span class="tag">${s.part}</span></span><span class="muted pg" style="font-weight:500">p.${s.from}${s.to > s.from ? '~' + s.to : ''}</span></summary><div class="bd"><p style="margin:0 0 6px">${esc(SEC_SUM[s.id][0])} ${pl(s.from)}</p><div class="chips">${SEC_SUM[s.id][1].map(id => `<span class="chip" data-ask="${esc(INT_BY_ID.get(id).q)}">${esc(INT_BY_ID.get(id).q)}</span>`).join('')}</div></div></details>`).join('')}
+  </div>`;
+  const drawDl = t => { $('#dlGrid').innerHTML = KEY_DEADLINES.filter(k => t === '전체' || k.tag === t).map(k => `<div class="dl-card"><div class="t">${esc(k.tag)}</div><div class="l">${esc(k.label)}</div><div class="w">${esc(k.when)}</div><div class="v"><span>${esc(k.vics)}</span>${pl(k.p)}</div></div>`).join(''); };
+  drawDl('전체');
+  $('#dlTags').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; $$('#dlTags .chip').forEach(x => x.classList.toggle('on', x === c)); drawDl(c.dataset.t); });
+  const drawRp = i => {
+    let h = '';
+    if (i == 0) h = `<div class="tbl-wrap"><table class="t"><thead><tr><th>구분</th><th>보고 항목</th><th>기한</th><th>보고 내용</th><th>첨부</th><th>비고</th><th></th></tr></thead><tbody>${REPORT_BY_STAGE.map(r => `<tr><td class="nw"><span class="tag pri">${r[0]}</span></td><td><b>${esc(r[1])}</b></td><td class="when">${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td><td>${pl(r[6])}</td></tr>`).join('')}</tbody></table></div>`;
+    if (i == 1) h = `<div class="tbl-wrap"><table class="t"><thead><tr><th>주기</th><th>보고 항목</th><th>기한</th><th>보고 내용</th><th>첨부</th><th>비고</th><th></th></tr></thead><tbody>${REPORT_PERIODIC.map(r => `<tr><td class="nw"><span class="tag acc">${r[0]}</span></td><td><b>${esc(r[1])}</b></td><td class="when">${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td>${esc(r[5])}</td><td>${pl(r[6])}</td></tr>`).join('')}</tbody></table></div><p class="muted" style="margin:8px 0 0">* 특이사항은 수시보고 활용, 즉각 보고(사유 발생일부터 3영업일 이내) · 멘토기업 매칭 분야는 반기 영업보고 시 멘토기업 역할·실적 기재 ${pl(6)}</p>`;
+    if (i == 2) h = `<div class="callout info" style="margin-bottom:10px"><div>⏱</div><div><b>VICS 1403 · 사유 발생일부터 3영업일 이내</b> · 관련 절차가 진행 중이더라도 사전 보고 ${pl(6)}</div></div><div class="tbl-wrap"><table class="t"><thead><tr><th>대항목</th><th>중항목</th><th>수시보고 사유</th></tr></thead><tbody>${ADHOC_ITEMS.map(r => `<tr><td class="nw"><span class="tag warn">${r[0]}</span></td><td class="nw"><b>${r[1]}</b></td><td><ul style="margin:0;padding-left:16px">${r[2].map(i => `<li>${esc(i)}</li>`).join('')}</ul></td></tr>`).join('')}</tbody></table></div><p class="muted" style="margin:8px 0 0">이해상충 예: 후행투자 시 선행 투자자·투자조합의 조합원 중 운용사 임직원이 있는 경우, GP가 결성한 조합·회사의 출자자 및 특수관계인과 거래하는 경우 등 ${pl(6)}</p>`;
+    if (i == 3) h = `<div class="tbl-wrap"><table class="t"><thead><tr><th>메뉴</th><th>용도</th><th></th></tr></thead><tbody>${VICS_MENUS.map(v => `<tr><td><b>VICS ${v[0]}</b></td><td>${esc(v[1])}</td><td>${pl(v[2])}</td></tr>`).join('')}</tbody></table></div>`;
+    $('#rpBody').innerHTML = h;
+  };
+  drawRp(0);
+  $('#rpTabs').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; $$('#rpTabs .chip').forEach(x => x.classList.toggle('on', x === c)); drawRp(c.dataset.r); });
+}
+
+/* ============================== CALC ============================== */
+function initCalc(){
+  $('#cScn').innerHTML = Object.entries(SCN).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('');
+  $('#cDate').value = ymd(today());
+  const upd = () => { $('#cDateLbl').textContent = SCN[$('#cScn').value].lbl; };
+  $('#cScn').addEventListener('change', () => { upd(); runCalc(); }); $('#cDate').addEventListener('change', runCalc); $('#cRun').addEventListener('click', runCalc); upd();
+}
+let LAST_CALC = null;
+function runCalc(){
+  const k = $('#cScn').value, v = $('#cDate').value; if (!v) return; const d = parseYmd(v);
+  const rows = SCN[k].rows(d); LAST_CALC = { k, d, rows };
+  $('#cOut').innerHTML = `<div class="muted" style="margin-bottom:8px"><b>${esc(SCN[k].lbl)}: ${fmt(d)}</b>${isBiz(d) ? '' : ' <span class="bad">(비영업일)</span>'}</div>` + renderRows(rows, d) + `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="cIcs">.ics로 캘린더에 추가</button><button class="btn sm" id="cCopy">표 복사</button></div><p class="muted" style="margin:8px 0 0">"영업일" 기한은 주말·공휴일을 제외해 계산했습니다. 달력일 기한이 휴일에 걸리면 가이드라인에 별도 규정이 없으므로 직전 영업일 제출을 권장합니다.</p>`;
+  $('#cIcs').onclick = () => downloadIcs(rows.filter(r => r[1]).map(r => ({ d: r[1], t: r[0], desc: `${r[2]} (가이드라인 p.${r[3]})` })), `deadlines_${k}_${ymd(d)}.ics`);
+  $('#cCopy').onclick = () => { navigator.clipboard.writeText(rows.map(r => `${r[0]}\t${r[1] ? fmt(r[1]) : '-'}\t${r[2]}\tp.${r[3]}`).join('\n')); toast('복사했습니다'); };
+}
+
+/* ============================== CALENDAR ============================== */
+function yearEvents(y){
+  const ev = [];
+  for (let m = 0; m < 12; m++) {
+    const pm = new Date(y, m, 0); // last day of previous month
+    ev.push({ d: new Date(y, m, 7), t: `월별 전자보고 · ${pm.getMonth() + 1}월분 (VICS 1329)`, desc: '매월 말일 + 7일, 수탁은행 조합재산현황 대사 후 전송', p: 6, c: '월' });
+    ev.push({ d: new Date(y, m, 10), t: `출자계획 등록 · ${(m + 1) % 12 + 1}월 납입분 (VICS 1410)`, desc: '매월 10일까지 다음 달 출자금 납입 요청계획', p: 5, c: '월' });
+  }
+  ev.push({ d: new Date(y, 0, 7), t: `고용현황 · ${y - 1}년 하반기 (VICS 1316)`, desc: '반기 말일 + 7일, 4대보험 가입자 명부', p: 6, c: '반기' });
+  ev.push({ d: new Date(y, 6, 7), t: `고용현황 · ${y}년 상반기 (VICS 1316)`, desc: '반기 말일 + 7일, 4대보험 가입자 명부', p: 6, c: '반기' });
+  ev.push({ d: new Date(y, 2, 31), t: `4Q 온기 투자보고 · ${y - 1}년 결산`, desc: '결산종료일 + 3개월, 영업보고서·감사보고서·출자/배분계획', p: 6, c: '반기' });
+  ev.push({ d: new Date(y, 2, 31), t: `자펀드 Valuation · ${y - 1}.12월말 기준 (VICS 1404)`, desc: '3월말까지 보고', p: 34, c: '반기' });
+  ev.push({ d: new Date(y, 7, 31), t: `2Q 반기 투자보고 · ${y}년 상반기`, desc: '반기종료일 + 2개월, 영업보고서·재무제표', p: 6, c: '반기' });
+  ev.push({ d: new Date(y, 7, 31), t: `자펀드 Valuation · ${y}.6월말 기준 (VICS 1404)`, desc: '8월말까지 보고', p: 34, c: '반기' });
+  return ev.sort((a, b) => a.d - b.d);
+}
+function initCal(){
+  const y0 = today().getFullYear(); $('#calYear').innerHTML = [y0 - 1, y0, y0 + 1, y0 + 2].map(y => `<option ${y === y0 ? 'selected' : ''}>${y}</option>`).join('');
+  const draw = () => {
+    const y = +$('#calYear').value, ev = yearEvents(y);
+    const byM = Array.from({ length: 12 }, () => []); ev.forEach(e => byM[e.d.getMonth()].push(e));
+    $('#calOut').innerHTML = `<div class="grid g3">${byM.map((l, m) => `<div class="kpi"><div class="k" style="font-size:14px;color:var(--ink)"><b>${m + 1}월</b></div>${l.map(e => `<div style="padding:5px 0;border-top:1px dashed var(--line);font-size:13px"><b style="color:${isBiz(e.d) ? 'var(--pri)' : 'var(--warn)'}">${pad(e.d.getMonth() + 1)}.${pad(e.d.getDate())} (${WD[e.d.getDay()]})</b> ${e.c === '반기' ? '<span class="tag acc">반기</span>' : ''}<br>${esc(e.t)} ${pl(e.p)}${isBiz(e.d) ? '' : `<div class="muted">휴일 → 직전 영업일 ${fmt(addBiz(e.d, -1))} 제출 권장</div>`}</div>`).join('')}</div>`).join('')}</div><p class="muted">수시보고(3영업일)·투심위·총회 등 건별 기한은 <a href="#calc">기한 계산기</a>를 이용하세요. 규약에서 달리 정하면 규약이 우선합니다.</p>`;
+  };
+  $('#calYear').addEventListener('change', draw); draw();
+  $('#calIcs').addEventListener('click', () => { const y = +$('#calYear').value; downloadIcs(yearEvents(y).map(e => ({ d: e.d, t: e.t, desc: `${e.desc} (가이드라인 p.${e.p})` })), `mofund_reporting_${y}.ics`); });
+}
+function downloadIcs(items, name){
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const escI = s => String(s).replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const body = items.map((e, i) => { const s = ymd(e.d).replace(/-/g, ''), n = ymd(addDays(e.d, 1)).replace(/-/g, ''); return `BEGIN:VEVENT\r\nUID:${s}-${i}-${Math.random().toString(36).slice(2)}@mofund-guide\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${s}\r\nDTEND;VALUE=DATE:${n}\r\nSUMMARY:${escI('[모태] ' + e.t)}\r\nDESCRIPTION:${escI(e.desc || '')}\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:${escI(e.t)}\r\nEND:VALARM\r\nEND:VEVENT`; }).join('\r\n');
+  const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//mofund-guide//KO\r\nCALSCALE:GREGORIAN\r\n${body}\r\nEND:VCALENDAR\r\n`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ============================== CHECKLIST ============================== */
+function renderCheck(){
+  const st = LS.get('checks', {});
+  $('#v-check').innerHTML = `<div class="card"><h2>업무 체크리스트</h2><p class="desc">체크 상태는 이 브라우저에 저장됩니다. 건별로 쓰려면 완료 후 초기화하세요.</p></div><div class="grid g2">${CHECKLISTS.map(cl => { const s = st[cl.id] || []; const done = cl.items.filter((_, i) => s[i]).length; return `<div class="card cl" data-cl="${cl.id}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${esc(cl.title)}</h2><button class="btn sm" data-reset="${cl.id}">초기화</button></div><div class="muted">${done} / ${cl.items.length} 완료</div><div class="prog"><i style="width:${done / cl.items.length * 100}%"></i></div><ul>${cl.items.map((it, i) => `<li class="${s[i] ? 'done' : ''}"><input type="checkbox" data-i="${i}" ${s[i] ? 'checked' : ''}><span class="tx">${esc(it[0])}</span> <span style="margin-left:auto">${pl(it[1])}</span></li>`).join('')}</ul></div>`; }).join('')}</div>`;
+}
+document.addEventListener('change', e => { const cb = e.target.closest('.cl input[type=checkbox]'); if (!cb) return; const id = cb.closest('[data-cl]').dataset.cl, st = LS.get('checks', {}); st[id] = st[id] || []; st[id][+cb.dataset.i] = cb.checked; LS.set('checks', st); renderCheck(); });
+
+/* ============================== DOC ============================== */
+let DOC_P = 3;
+function renderToc(filter){
+  const f = norm(filter || '');
+  if (f.length >= 2) {
+    const hits = PAGES.filter(p => norm(p.text).includes(f));
+    $('#toc').innerHTML = `<div class="pt">검색 결과 ${hits.length}쪽</div>` + hits.map(p => { const i = p.text.replace(/\s+/g, ' '); const r = hlRegex([filter]); let snip = ''; const m = r && i.match(new RegExp('.{0,24}' + r.source + '.{0,30}', 'i')); if (m) snip = highlight(m[0], [filter]); return `<a data-doc="${p.p}"><b>p.${p.p}</b> <span class="muted">${esc(secOf(p.p).split(' / ')[0])}</span><div style="font-size:12px">${snip}</div></a>`; }).join('');
+  } else {
+    let last = ''; $('#toc').innerHTML = SECTIONS.map(s => { const h = s.part !== last ? `<div class="pt">${s.part}</div>` : ''; last = s.part; return h + `<a data-doc="${s.from}" class="${DOC_P >= s.from && DOC_P <= s.to ? 'on' : ''}">${esc(s.title)} <span class="muted">p.${s.from}</span></a>`; }).join('');
+  }
+}
+const imgSrc = p => `pages/p${String(p).padStart(2, '0')}.webp`;
+function pageImg(p){ return `<div class="pgwrap"><a href="${imgSrc(p)}" target="_blank" rel="noopener" title="새 탭에서 크게 보기"><img class="pgimg" src="${imgSrc(p)}" alt="가이드라인 ${p}쪽" onerror="this.closest('.pgwrap').outerHTML='<div class=&quot;callout info&quot;><div>ℹ️</div><div>쪽 이미지를 불러오지 못했습니다(pages 폴더 확인). 아래 텍스트 보기를 이용하세요.</div></div>'"></a></div>`; }
+function reflow(text, words){
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean), paras = [];
+  const isHead = l => /^([ⅠⅡⅢⅣⅤⅥⅦIVX]+\.|\d+\.\s|\d+-\d+\.|[①-⑩]|<|\[|참고\s*\d)/.test(l);
+  const isBul = l => /^[◦○•·․▣□◈➊-➑]|^(-|–)\s/.test(l);
+  const isSub = l => /^(\*|※)/.test(l);
+  lines.forEach(l => {
+    const cls = isHead(l) ? 'h' : isBul(l) ? 'b' : isSub(l) ? 's' : '';
+    const prev = paras[paras.length - 1];
+    if (!cls && prev && prev.cls !== 'h') prev.t += (/[가-힣]$/.test(prev.t) && /^[가-힣]/.test(l) && prev.t.length > 0 ? ' ' : ' ') + l;
+    else paras.push({ cls, t: l });
+  });
+  return '<div class="rtext">' + paras.map(x => `<p class="${x.cls}">${words ? highlight(x.t, words) : esc(x.t)}</p>`).join('') + '</div>';
+}
+function showDoc(p){
+  DOC_P = p; const pg = pageByP.get(p); if (!pg) return; const f = $('#docSearch').value;
+  $('#docBody').innerHTML = `<div class="pghead"><div><b>p.${p}</b> <span class="muted">${esc(secOf(p))}</span></div><div style="display:flex;gap:6px"><button class="btn sm" data-doc="${p - 1}" ${pageByP.has(p - 1) ? '' : 'disabled'}>◀ 이전</button><button class="btn sm" data-doc="${p + 1}" ${pageByP.has(p + 1) ? '' : 'disabled'}>다음 ▶</button><a class="btn sm" target="_blank" rel="noopener" href="${KB_META.pdf}#page=${p + KB_META.pdfOffset}">PDF 원본</a></div></div>${pageImg(p)}<details class="txt" ${f && norm(f).length >= 2 ? 'open' : ''}><summary>텍스트로 보기 (복사·검색어 강조)</summary>${reflow(pg.text, f && norm(f).length >= 2 ? [f] : null)}</details>`;
+  if (!(f && norm(f).length >= 2)) renderToc('');
+}
+function openDrawer(p){
+  const pg = pageByP.get(p); if (!pg) return; $('#drawer').dataset.p = p;
+  $('#dwTitle').textContent = `가이드라인 p.${p}`; $('#dwSec').textContent = secOf(p); $('#dwBody').innerHTML = reflow(pg.text); $('#dwImg').innerHTML = pageImg(p); $('#drawer .pb').scrollTop = 0;
+  $('#dwPdf').href = `${KB_META.pdf}#page=${p + KB_META.pdfOffset}`; $('#drawer').classList.add('on');
+}
+
+/* ============================== SETTINGS ============================== */
+function initSettings(){
+  $('#sProv').value = LS.get('prov', 'anthropic'); $('#sModel').value = LS.get('model', ''); $('#sKey').value = LS.get('key', '') ? '••••••••' : '';
+  const state = () => { $('#sState').innerHTML = LS.get('key', '') ? '<span class="ok">● 키 저장됨 (이 브라우저)</span>' : '키 없음 · AI 모드 비활성'; }; state();
+  $('#sSave').onclick = () => { LS.set('prov', $('#sProv').value); LS.set('model', $('#sModel').value.trim()); const k = $('#sKey').value.trim(); if (k && !/^•+$/.test(k)) LS.set('key', k); $('#sKey').value = LS.get('key', '') ? '••••••••' : ''; state(); toast('저장했습니다'); };
+  $('#sDel').onclick = () => { LS.del('key'); $('#sKey').value = ''; state(); toast('키를 삭제했습니다'); };
+  $('#sHol').value = [...HOLI].sort().join('\n');
+  $('#sHolSave').onclick = () => { const l = $('#sHol').value.split(/\s+/).filter(s => /^\d{4}-\d{2}-\d{2}$/.test(s)); LS.set('holidays', l); HOLI = new Set(l); toast(`공휴일 ${l.length}일 저장`); };
+  $('#sHolReset').onclick = () => { LS.del('holidays'); HOLI = new Set(DEFAULT_HOLIDAYS); $('#sHol').value = DEFAULT_HOLIDAYS.join('\n'); toast('기본값으로 복원'); };
+  $('#contacts').innerHTML = KB_META.contacts.map(c => `${esc(c.name)}(${esc(c.part)}) ☏ ${esc(c.tel)}`).join(', ');
+}
+
+/* ============================== routing & events ============================== */
+function route(){
+  const v = (location.hash || '#home').slice(1).split('?')[0] || 'home';
+  const id = ['home', 'bot', 'calc', 'cal', 'check', 'doc', 'settings'].includes(v) ? v : 'home';
+  $$('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + id));
+  $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === id));
+  if (id === 'doc') showDoc(DOC_P);
+  if (id === 'bot') setTimeout(() => $('#q').focus(), 50);
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const pr = e.target.closest('.pref'); if (pr) { e.preventDefault(); openDrawer(+pr.dataset.p); return; }
+  const ak = e.target.closest('[data-ask]'); if (ak) { if (location.hash !== '#bot') location.hash = '#bot'; setTimeout(() => ask(ak.dataset.ask), 30); return; }
+  const gc = e.target.closest('[data-go-calc]'); if (gc) { $('#cScn').value = gc.dataset.goCalc; $('#cScn').dispatchEvent(new Event('change')); location.hash = '#calc'; return; }
+  const dc = e.target.closest('[data-doc]'); if (dc && !dc.disabled) { showDoc(+dc.dataset.doc); $('#docBody').scrollIntoView({ block: 'start' }); return; }
+  const rs = e.target.closest('[data-reset]'); if (rs) { const st = LS.get('checks', {}); delete st[rs.dataset.reset]; LS.set('checks', st); renderCheck(); }
+});
+$('#drawer').addEventListener('click', e => { if (e.target.id === 'drawer') $('#drawer').classList.remove('on'); });
+$('#dwClose').onclick = () => $('#drawer').classList.remove('on');
+$('#dwPrev').onclick = () => { const p = +$('#drawer').dataset.p - 1; if (pageByP.has(p)) openDrawer(p); };
+$('#dwNext').onclick = () => { const p = +$('#drawer').dataset.p + 1; if (pageByP.has(p)) openDrawer(p); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#drawer').classList.remove('on'); });
+$('#send').onclick = () => ask($('#q').value);
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask($('#q').value); } });
+$('#q').addEventListener('input', e => { e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 140) + 'px'; });
+$('#mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; MODE = b.dataset.m; $$('#mode button').forEach(x => x.classList.toggle('on', x === b)); if (MODE === 'ai' && !LS.get('key', '')) toast('설정에서 API 키를 입력하면 AI 모드가 동작합니다'); });
+$('#clearChat').onclick = () => { $('#msgs').innerHTML = ''; HIST.length = 0; welcome(); };
+$('#docSearch').addEventListener('input', e => { renderToc(e.target.value); if (norm(e.target.value).length >= 2) { const f = PAGES.find(p => norm(p.text).includes(norm(e.target.value))); if (f) showDoc(f.p); } });
+window.addEventListener('hashchange', route);
+
+/* ============================== init ============================== */
+$('#verline').textContent = `${KB_META.title} · ${KB_META.version}`;
+$('#pdfLink').href = KB_META.pdf;
+$('#sampleQs').innerHTML = ['투심위 결과보고는 언제까지?', '자금집행이 3월 4일이면 해야 할 보고는?', '월보고 기한과 수탁은행 대사', '수시보고 대상 알려줘', '후행투자도 총회가 필요해?', '일반펀드매니저 변경도 총회 필요해?', '투자금 실사 70% 미소진이면?', '회계감사인 요건과 감사보수 한도', '잔여자산 GP 인수 요건', '구주유통망 등록 의무 시기'].map(s => `<button class="q" data-ask="${esc(s)}">${esc(s)}</button>`).join('');
+renderHome(); initCalc(); runCalc(); initCal(); renderCheck(); initSettings(); renderToc(''); welcome(); route();
+window.__MFG = { answerLocal, scoreIntents, SCN, addBiz, parseYmd, fmt, bm25, bigrams, expand };
+})();
+</script>
+</body>
+</html>
